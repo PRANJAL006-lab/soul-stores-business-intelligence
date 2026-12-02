@@ -1,240 +1,194 @@
-# soul-stores-business-intelligence
-A modular Business Intelligence dashboard built with Python, Plotly Dash, and Pandas for Soul Stores. Provides interactive sales analytics, marketing performance tracking, brand and category insights, website funnel analysis, inventory intelligence, KPI monitoring, and executive reporting.
+# Soul Stores — Executive Business Intelligence Dashboard
 
-# Soul Stores – Business Intelligence Dashboard
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue) ![Dash](https://img.shields.io/badge/Dashboard-Plotly%20Dash-119DFF) ![Status](https://img.shields.io/badge/Status-Prototype-orange)
 
-An interactive Business Intelligence and Analytics Dashboard built using Python, Plotly Dash, and Pandas to monitor business performance, analyze sales, evaluate marketing effectiveness, and support data-driven decision-making.
+A modular Python Dash prototype for a multi-brand fashion retail BI system.
 
-## Project Overview
+> **DEMO ENVIRONMENT — SIMULATED DATA — NOT ACTUAL BUSINESS RESULTS**
 
-Soul Stores BI is a modular analytics solution designed to provide a centralized view of business performance across multiple brands, marketing channels, product categories, and operational areas.
+The default mode uses deterministic synthetic data. It does not connect to Soul Stores live
+POS, ecommerce, Meta Ads, Google Ads, GA4, CRM or inventory accounts. Never present demo
+figures as actual company performance.
 
-The dashboard transforms business data into meaningful KPIs, interactive visualizations, performance reports, and actionable insights.
+## Project objective
+Centralize sales, marketing, website, brand, category and inventory reporting in one
+interactive management interface. The goal is to help management explore performance and
+identify questions for deeper analysis.
 
-This project is developed as a portfolio prototype. Sample data is simulated and must be replaced with validated business data before being used for actual business reporting.
+## Current features
+- Executive Overview with date, channel, brand and category filters.
+- KPI cards: net revenue, orders, AOV, units sold, paid media spend and blended MER.
+- Revenue trend, channel contribution and channel comparison.
+- Platform spend versus platform-attributed revenue.
+- Brand/category aggregate charts, website funnel and size-demand chart.
+- Rule-based observations.
+- PDF executive extract.
+- Deterministic synthetic data for repeatable testing.
+- Nine module roadmap placeholders; unfinished reports do not display fabricated results.
 
-## Business Objectives
-
-- Monitor overall business performance.
-- Track sales and revenue trends.
-- Analyze marketing campaign performance.
-- Evaluate advertising efficiency and ROAS.
-- Compare brand-wise and category-wise performance.
-- Understand customer behavior and retention.
-- Monitor inventory and product performance.
-- Support executive-level decision-making.
-
-## Technology Stack
-
+## Technology stack
 | Technology | Purpose |
 |---|---|
-| Python | Core programming |
-| Plotly Dash | Interactive dashboard |
-| Pandas | Data processing |
-| NumPy | Numerical analysis |
-| Plotly | Data visualization |
-| SQLite | Local data storage |
-| CSS | Dashboard styling |
-| Pytest | Testing |
+| Python | Application logic |
+| Plotly Dash | Interactive web application |
+| Dash Bootstrap Components | Responsive UI |
+| Plotly | Charts |
+| Pandas / NumPy | Data processing and sample data |
+| OpenPyXL | Excel workbook support |
+| ReportLab | PDF export |
+| Pytest | Unit tests |
 
-## Dashboard Modules
-
-The planned analytics platform includes:
-
-1. Executive Business Intelligence Dashboard
-2. Daily & Weekly Blended ROAS
-3. Meta & Google Ads Performance
-4. Brand-Wise Sales Analysis
-5. Category & Product Performance
-6. Website Conversion Funnel
-7. Customer Segmentation & Retention
-8. Inventory & Size Intelligence
-9. Creative & Influencer Analysis
-10. Black Friday Campaign Analysis
-
-Note: The current prototype implements the executive dashboard foundation. The remaining modules are planned development areas and are not yet fully implemented.
-
-## Business Planning Assumptions
-
-| Metric | Illustrative Value |
-|---|---:|
-| Annual Net Sales | ₹50 Crore |
-| Planning Range | ₹45–55 Crore |
-| Gross Margin | 47% |
-| Financial Year | FY 2025–26 |
-| Reporting Currency | INR |
-| Timezone | Asia/Kolkata |
-
-All figures above are illustrative planning assumptions, not verified company financial results.
-
-## Marketing Channels
-
-- Instagram
-- Facebook Ads
-- Google Ads
-- Website / E-commerce
-- Offline Retail
-- Influencer Marketing
-- WhatsApp Marketing
-
-## Project Features
-
-- Interactive executive dashboard
-- KPI monitoring
-- Date and business filters
-- Sales and performance visualizations
-- Brand and category analysis foundation
-- Marketing insights foundation
-- Reporting and PDF export foundation
-- Modular project architecture
-- Synthetic sample data
-- Unit tests
-
-## Installation
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/YOUR-USERNAME/soul-stores-business-intelligence.git
-```
-
-### 2. Open the project folder
-
-```bash
-cd soul-stores-business-intelligence
-```
-
-### 3. Create a virtual environment
-
-```bash
-python -m venv .venv
-```
-
-Activate it:
-
-Windows:
-
-```bash
-.venv\Scripts\activate
-```
-
-macOS / Linux:
-
-```bash
-source .venv/bin/activate
-```
-
-### 4. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 5. Run the dashboard
-
-```bash
-python app.py
-```
-
-Open the local address shown in your terminal, usually:
-
+## Architecture
 ```text
-http://127.0.0.1:8050
+Workbook / Sample Data
+        |
+ core/data_loader.py
+        |
+ core/filters.py + core/kpi_engine.py
+        |
+ components/layout.py + components/charts.py
+        |
+ app.py (Dash callbacks)
+        |
+ services/insight_service.py + services/export_service.py
 ```
 
-## Project Structure
-
+## Repository structure
 ```text
-soul-stores-business-intelligence/
-│
+soul-stores-bi/
 ├── app.py
 ├── config.py
 ├── requirements.txt
-├── README.md
+├── pytest.ini
 ├── .env.example
 ├── .gitignore
-│
-├── assets/
-│   └── style.css
-│
-├── components/
-│   ├── layout.py
-│   └── charts.py
-│
-├── core/
-│   ├── data_loader.py
-│   ├── filters.py
-│   ├── kpi_engine.py
-│   └── sample_data.py
-│
-├── services/
-│   ├── insights.py
-│   └── exports.py
-│
+├── README.md
+├── assets/style.css
+├── core/{data_loader,filters,kpi_engine,sample_data}.py
+├── components/{layout,charts}.py
+├── services/{insight_service,export_service}.py
+├── data/source/
+├── data/processed/
 ├── docs/
-│   ├── PRESENTATION_PITCH.md
-│   └── GITHUB_SETUP.md
-│
-├── tests/
-│   └── test_kpis.py
-│
-└── .github/
-    └── workflows/
-        └── tests.yml
+└── tests/
 ```
 
-## Data Sources & Integration Roadmap
+## Quick start
 
-Future integration possibilities include:
+### macOS / Linux
+```bash
+git clone https://github.com/YOUR-USERNAME/soul-stores-bi.git
+cd soul-stores-bi
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python app.py
+```
 
-- POS and retail billing systems
-- E-commerce platforms
-- Meta Ads
-- Google Ads
-- Google Analytics 4
-- CRM platforms
-- Inventory management systems
-- Excel and CSV reporting files
+### Windows PowerShell
+```powershell
+git clone https://github.com/YOUR-USERNAME/soul-stores-bi.git
+cd soul-stores-bi
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python app.py
+```
 
-These integrations are planned possibilities, not active live connections in the current prototype.
+Open http://127.0.0.1:8050. Stop with Ctrl+C.
 
-## Data Privacy & Security
+## Configuration
+| Variable | Default | Meaning |
+|---|---|---|
+| `SOUL_STORES_DATA_MODE` | `sample` | `sample` or `import` |
+| `SOUL_STORES_WORKBOOK` | `data/source/...xlsx` | Workbook path |
 
-- Do not commit passwords, API keys, tokens, or confidential business information.
-- Use environment variables for credentials.
-- Replace simulated data only with authorized and validated business data.
-- Review data access permissions before deploying the dashboard.
+The app reads environment variables directly; `.env.example` is a template and is not
+automatically loaded.
+
+## Workbook import contract
+Import mode expects these exact sheet names and canonical columns:
+
+| Sheet | Required columns |
+|---|---|
+| Daily Sales | date, channel, net_sales, orders, units |
+| Ads Daily | date, platform, spend, attributed_revenue, clicks, impressions, conversions |
+| Brand Sales | brand, net_sales, units, orders |
+| Category Sales | category, net_sales, units |
+| Website Funnel | month, sessions, product_views, add_to_cart, purchases |
+| Inventory Size | category, size, units_sold, closing_stock |
+
+The actual Soul Stores workbook schema has not been inspected in this build. Map its real
+sheet names and headers before setting import mode. Customer Segments and other sheets can
+be added to the adapter when the actual workbook is available.
+
+```bash
+# macOS/Linux
+export SOUL_STORES_DATA_MODE=import
+export SOUL_STORES_WORKBOOK="/absolute/path/to/workbook.xlsx"
+python app.py
+```
+```powershell
+# Windows
+$env:SOUL_STORES_DATA_MODE="import"
+$env:SOUL_STORES_WORKBOOK="C:\\data\\workbook.xlsx"
+python app.py
+```
+
+## KPI definitions
+| KPI | Formula | Notes |
+|---|---|---|
+| Net Revenue | Sum of Daily Sales.net_sales | Selected period |
+| AOV | Net revenue / orders | Average order value |
+| Platform ROAS | Platform attributed revenue / platform spend | Platform-reported attribution |
+| Blended MER | Business net sales / paid media spend | Not profit |
+| Website conversion | Purchases / sessions | Same period and grain required |
+| Gross profit | Revenue - COGS | Unavailable until valid COGS exists |
+
+ROAS and MER are not profit metrics. Platform-attributed revenue may overlap across
+platforms and attribution windows. Do not treat it as incremental revenue without a
+validated attribution methodology.
+
+## Data grain and modelling
+- Daily Sales: daily × channel.
+- Ads Daily: daily × platform (campaign grain can be added).
+- Brand Sales: aggregate brand summary.
+- Category Sales: aggregate category summary.
+- Website Funnel: monthly aggregate events.
+- Inventory Size: category × size aggregates.
+
+Do not join aggregate sheets to daily sales as if they were transaction facts: that can
+duplicate revenue. Brand/category summaries are independent aggregate views.
 
 ## Testing
-
-Run the unit tests:
-
 ```bash
 pytest
 ```
 
-## Development Roadmap
+## Roadmap
+- [x] Executive overview prototype and sample data.
+- [x] Date/channel filtering and core KPI calculations.
+- [x] PDF export foundation and rule-based insights.
+- [x] Initial unit tests.
+- [ ] Inspect and map actual Soul Stores workbook.
+- [ ] Complete detailed Sales and Marketing modules.
+- [ ] Complete Brand, Product, Website and Customer modules.
+- [ ] Complete Inventory, Creative/Influencer and Black Friday modules.
+- [ ] Add Excel multi-sheet export.
+- [ ] Add approved POS, ecommerce, Meta, Google and GA4 integrations.
+- [ ] Add authentication, roles, refresh monitoring and production deployment.
 
-- [x] Project architecture
-- [x] Executive dashboard foundation
-- [x] KPI calculation foundation
-- [x] Interactive charts and filters
-- [x] Sample data
-- [x] Basic testing
-- [ ] Complete marketing analytics
-- [ ] Complete brand-wise analytics
-- [ ] Customer retention analytics
-- [ ] Inventory intelligence
-- [ ] Live API integrations
-- [ ] Production deployment
+## Security
+Never commit credentials, API tokens, private workbooks or personal customer data. Use a
+private repository for proprietary work and least-privilege API access.
 
-## Project Credits
+## Limitations
+This is a prototype. Detailed module pages remain roadmap placeholders. Sample figures are
+synthetic. Workbook import requires exact canonical columns. Store/location and live platform
+integrations are not connected. Gross profit requires cost-of-goods data.
 
-Developed as a Business Intelligence and Data Analytics portfolio project by **P&R IntelliDash**.
-
-Focus Areas:
-Business Intelligence | Data Analytics | Marketing Analytics | Retail Analytics | Decision Support Systems
-
----
-
-**Disclaimer:** This repository contains a prototype using simulated data. It is not an official financial reporting system for Soul Stores.
+## Project attribution
+Project: Soul Stores Executive BI. Technical implementation can be attributed to
+P&R IntelliDash; update this section to match the GitHub repository owner and collaborators.
